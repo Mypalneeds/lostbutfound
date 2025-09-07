@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Lostbutfound - Nigeria's Premier Lost & Found Platform | Find Your Lost Items</title>
+    <meta name="description" content="Lost something in Nigeria? Lostbutfound helps you reunite with lost items. Post found items, search our database, and connect with item owners across Nigeria.">
+    <meta name="keywords" content="lost and found nigeria, lost items lagos, found items abuja, missing belongings, lost phone nigeria, lost wallet lagos">
+    <meta name="author" content="Michael Blaise">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Lostbutfound - Find Your Lost Items in Nigeria">
+    <meta property="og:description" content="Nigeria's premier platform for reuniting people with their lost belongings. Post, search, and recover lost items easily.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lostbutfound.ng">
+    <meta property="og:site_name" content="Lostbutfound">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lostbutfound - Nigeria's Lost & Found Platform">
+    <meta name="twitter:description" content="Lost something? We help Nigerians find their lost items. Join thousands who have reunited with their belongings.">
+    
+    <!-- Favicon and App Icons -->
+    <link rel="canonical" href="https://lostbutfound.ng">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Lostbutfound",
+        "url": "https://lostbutfound.ng",
+        "description": "Nigeria's premier lost and found platform",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://lostbutfound.ng/search?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #22c55e;
+            --primary-dark: #16a34a;
+            --secondary-color: #64748b;
+            --background-color: #fafafa;
+            --card-background: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --error-color: #dc2626;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --shadow-light: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-medium: 0 4px 20px rgba(0,0,0,0.1);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Enhanced Header */
+        .header {
+            background: var(--card-background);
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color);
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        /* Enhanced Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-icon {
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+
+        /* Loading States */
+        .btn-loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Enhanced Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--card-background) 0%, #f8fafc 100%);
+            padding: 4rem 0 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(34, 197, 94, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .search-bar {
+            display: flex;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-medium);
+            overflow: hidden;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Enhanced Forms */
+        .form-container {
+            background: var(--card-background);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-medium);
+            max-width: 500px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        }
+
+        .form-control.error {
+            border-color: var(--error-color);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Image Upload Component */
+        .image-upload {
+            position: relative;
+        }
+
+        .image-upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .image-upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(34, 197, 94, 0.05);
+        }
+
+        .image-upload-area.dragover {
+            border-color: var(--primary-color);
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .image-preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .image-preview {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #f3f4f6;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-remove {
+            position: absolute;
+            top: 0.25rem;
+            right: 0.25rem;
+            background: var(--error-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        /* Category Selection */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .category-item:hover, .category-item.selected {
+            border-color: var(--primary-color);
+            background: rgba(34, 197, 94, 0.05);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        /* Enhanced Item Cards */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .item-card {
+            background: var(--card-background);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-light);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 200px;
+            background: #f3f4f6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-image-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-secondary);
+            font-size: 3rem;
+        }
+
+        .item-status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--success-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .item-status.lost {
+            background: var(--warning-color);
+        }
+
+        .item-content {
+            padding: 1.5rem;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .item-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .item-category {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--primary-color);
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .item-location, .item-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-description {
+            color: var(--text-secondary);
+            margin: 1rem 0;
+            line-height: 1.5;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* User Profile */
+        .profile-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: var(--card-background);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-medium);
+            overflow: hidden;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .profile-stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .profile-stat-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .profile-content {
+            padding: 2rem;
+        }
+
+        .profile-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .profile-tab {
+            padding: 1rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .profile-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        /* Filters */
+        .filters-container {
+            background: var(--card-background);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-light);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            align-items: end;
+        }
+
+        /* Alerts and Notifications */
+        .alert {
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border: 1px solid;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: var(--success-color);
+            border-color: #bbf7d0;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: var(--error-color);
+            border-color: #fecaca;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: var(--warning-color);
+            border-color: #fed7aa;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card-background);
+            border-radius: var(--radius-lg);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .footer {
+            background: #111827;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        /* Utility Classes */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .form-container {
+                margin: 1rem;
+                padding: 2rem 1.5rem;
+            }
+
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-stats {
+                gap: 1rem;
+            }
+
+            .btn {
+                padding: 0.625rem 1.25rem;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background-color: #111827;
+                --card-background: #1f2937;
+                --text-primary: #f9fafb;
+                --text-secondary: #d1d5db;
+                --border-color: #374151;
+            }
+        }
+
+        /* Performance optimizations */
+        .item-image img {
+            loading: lazy;
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus styles */
+        *:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="container">
+            <nav class="nav" role="navigation" aria-label="Main navigation">
+                <a href="#" class="logo" onclick="showHome()" aria-label="Lostbutfound Home">
+                    <div class="logo-icon">L</div>
+                    Lostbutfound
+                </a>
+                
+                <div class="nav-menu">
+                    <a href="#" class="nav-link" onclick="showHome()">Home</a>
+                    <a href="#" class="nav-link" onclick="showLostBank()">Lost Bank</a>
+                    
+                    <div id="auth-buttons">
+                        <button class="btn btn-secondary" onclick="showLogin()">Sign In</button>
+                        <button class="btn btn-primary" onclick="showSignup()">Sign Up</button>
+                    </div>
+                    
+                    <div class="hidden" id="user-menu">
+                        <a href="#" class="nav-link" onclick="showProfile()">Profile</a>
+                        <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content" role="main">
+        <!-- Hero Section -->
+        <section class="hero" id="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Lost Something? We'll Help You Find It</h1>
+                    <p>Nigeria's most trusted platform for reuniting people with their lost belongings. Join thousands who have successfully recovered their items.</p>
+                    
+                    <div class="search-container">
+                        <div class="search-bar">
+                            <input type="text" class="search-input" id="search-input" placeholder="Search for lost items, locations..." aria-label="Search lost items">
+                            <button class="search-btn" onclick="performSearch()" aria-label="Search">
+                                🔍
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="total-items">1,247</span>
+                            <span class="stat-label">Items Posted</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="items-found">892</span>
+                            <span class="stat-label">Successfully Reunited</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="active-users">3,156</span>
+                            <span class="stat-label">Active Users</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                        <button class="btn btn-primary" onclick="showPostItem()">
+                            📝 Post Lost Item
+                        </button>
+                        <button class="btn btn-secondary" onclick="showLostBank()">
+                            🔍 Browse Items
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sign Up Form -->
+        <section class="form-container hidden" id="signup-form" role="form">
+            <div class="form-header">
+                <h2>Create Your Account</h2>
+                <p>Join Nigeria's largest lost & found community</p>
+            </div>
+            <div id="signup-alert" role="alert" aria-live="polite"></div>
+            <form onsubmit="handleSignup(event)" novalidate>
+                <div class="form-group">
+                    <label for="signup-name">Full Name *</label>
+                    <input type="text" id="signup-name" class="form-control" required aria-describedby="name-error">
+                    <div class="error-message" id="name-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email Address *</label>
+                    <input type="email" id="signup-email" class="form-control" required aria-describedby="email-error">
+                    <div class="error-message" id="email-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-phone">Phone Number *</label>
+                    <input type="tel" id="signup-phone" class="form-control" placeholder="+234" required aria-describedby="phone-error">
+                    <div class="error-message" id="phone-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password *</label>
+                    <input type="password" id="signup-password" class="form-control" required aria-describedby="password-error">
+                    <div class="error-message" id="password-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-location">Location (City, State) *</label>
+                    <input type="text" id="signup-location" class="form-control" placeholder="e.g. Lagos, Lagos State" required aria-describedby="location-error">
+                    <div class="error-message" id="location-error"></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;" id="signup-btn">
+                    Create Account
+                </button>
+            </form>
+            <p class="text-center" style="margin-top: 1rem;">
+                Already have an account? <a href="#" onclick="showLogin()" style="color: var(--primary-color);">Sign in</a>
+            </p>
+        </section>
+
+        <!-- Login Form -->
+        <section class="form-container hidden" id="login-form" role="form">
+            <div class="form-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your account</p>
+            </div>
+            <div id="login-alert" role="alert" aria-live="polite"></div>
+            <form onsubmit="handleLogin(event)" novalidate>
+                <div class="form-group">
+                    <label for="login-email">Email Address *</label>
+                    <input type="email" id="login-email" class="form-control" required aria-describedby="login-email-error">
+                    <div class="error-message" id="login-email-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password *</label>
+                    <input type="password" id="login-password" class="form-control" required aria-describedby="login-password-error">
+                    <div class="error-message" id="login-password-error"></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;" id="login-btn">
+                    Sign In
+                </button>
+            </form>
+            <p class="text-center" style="margin-top: 1rem;">
+                Don't have an account? <a href="#" onclick="showSignup()" style="color: var(--primary-color);">Sign up</a>
+            </p>
+        </section>
+
+        <!-- Post Item Form -->
+        <section class="form-container hidden" id="post-item-form" role="form" style="max-width: 600px;">
+            <div class="form-header">
+                <h2>Post a Lost or Found Item</h2>
+                <p>Help reunite someone with their belongings</p>
+            </div>
+            <div id="post-alert" role="alert" aria-live="polite"></div>
+            <form onsubmit="handlePostItem(event)" novalidate>
+                <!-- Category Selection -->
+                <div class="form-group">
+                    <label>Item Category *</label>
+                    <div class="category-grid">
+                        <div class="category-item" data-category="electronics">
+                            <div class="category-icon">📱</div>
+                            <div class="category-name">Electronics</div>
+                        </div>
+                        <div class="category-item" data-category="wallet">
+                            <div class="category-icon">💳</div>
+                            <div class="category-name">Wallet/Cards</div>
+                        </div>
+                        <div class="category-item" data-category="keys">
+                            <div class="category-icon">🔑</div>
+                            <div class="category-name">Keys</div>
+                        </div>
+                        <div class="category-item" data-category="jewelry">
+                            <div class="category-icon">💍</div>
+                            <div class="category-name">Jewelry</div>
+                        </div>
+                        <div class="category-item" data-category="bags">
+                            <div class="category-icon">🎒</div>
+                            <div class="category-name">Bags</div>
+                        </div>
+                        <div class="category-item" data-category="documents">
+                            <div class="category-icon">📄</div>
+                            <div class="category-name">Documents</div>
+                        </div>
+                        <div class="category-item" data-category="clothing">
+                            <div class="category-icon">👔</div>
+                            <div class="category-name">Clothing</div>
+                        </div>
+                        <div class="category-item" data-category="other">
+                            <div class="category-icon">📦</div>
+                            <div class="category-name">Other</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selected-category" required>
+                    <div class="error-message" id="category-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-name">Item Name *</label>
+                    <input type="text" id="item-name" class="form-control" placeholder="e.g. iPhone 14 Pro, Black Leather Wallet" required aria-describedby="item-name-error">
+                    <div class="error-message" id="item-name-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-status">Status *</label>
+                    <select id="item-status" class="form-control" required>
+                        <option value="">Select status</option>
+                        <option value="lost">I Lost This Item</option>
+                        <option value="found">I Found This Item</option>
+                    </select>
+                    <div class="error-message" id="status-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-location">Location *</label>
+                    <input type="text" id="item-location" class="form-control" placeholder="e.g. Victoria Island, Lagos" required aria-describedby="item-location-error">
+                    <div class="error-message" id="item-location-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-date">Date Lost/Found *</label>
+                    <input type="date" id="item-date" class="form-control" required max="" aria-describedby="date-error">
+                    <div class="error-message" id="date-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-description">Detailed Description *</label>
+                    <textarea id="item-description" class="form-control" rows="4" placeholder="Provide detailed description including color, brand, unique features, etc." required aria-describedby="description-error"></textarea>
+                    <div class="error-message" id="description-error"></div>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="form-group">
+                    <label>Upload Images (Up to 5)</label>
+                    <div class="image-upload">
+                        <div class="image-upload-area" onclick="document.getElementById('image-files').click()">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">📷</div>
+                            <p style="margin: 0; font-weight: 600;">Click to upload images</p>
+                            <p style="margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--text-secondary);">
+                                Or drag and drop files here<br>
+                                PNG, JPG up to 5MB each
+                            </p>
+                        </div>
+                        <input type="file" id="image-files" accept="image/*" multiple style="display: none;" onchange="handleImageUpload(this)">
+                        <div class="image-preview-container" id="image-previews"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="finder-contact">Contact Information *</label>
+                    <input type="text" id="finder-contact" class="form-control" placeholder="Phone number or email" required aria-describedby="contact-error">
+                    <div class="error-message" id="contact-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reward-amount">Reward Amount (Optional)</label>
+                    <input type="number" id="reward-amount" class="form-control" placeholder="₦0" min="0">
+                    <small style="color: var(--text-secondary);">Offering a reward can increase chances of recovery</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;" id="post-btn">
+                    📝 Post Item
+                </button>
+            </form>
+        </section>
+
+        <!-- Lost Bank -->
+        <section class="items-section hidden" id="lost-bank">
+            <div class="container">
+                <div class="text-center mb-3">
+                    <h2>Lost Bank - All Items</h2>
+                    <p style="color: var(--text-secondary);">Browse through lost and found items posted by the community</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-container">
+                    <div class="filters-grid">
+                        <div class="form-group">
+                            <label for="filter-category">Category</label>
+                            <select id="filter-category" class="form-control" onchange="applyFilters()">
+                                <option value="">All Categories</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="wallet">Wallet/Cards</option>
+                                <option value="keys">Keys</option>
+                                <option value="jewelry">Jewelry</option>
+                                <option value="bags">Bags</option>
+                                <option value="documents">Documents</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="filter-status">Status</label>
+                            <select id="filter-status" class="form-control" onchange="applyFilters()">
+                                <option value="">All Items</option>
+                                <option value="lost">Lost Items</option>
+                                <option value="found">Found Items</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="filter-location">Location</label>
+                            <input type="text" id="filter-location" class="form-control" placeholder="Enter city or state" onchange="applyFilters()">
+                        </div>
+                        <div class="form-group">
+                            <label for="filter-date">Date Range</label>
+                            <select id="filter-date" class="form-control" onchange="applyFilters()">
+                                <option value="">All Time</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="items-loading" class="text-center hidden">
+                    <div style="display: inline-block; padding: 2rem;">
+                        <div class="btn-loading" style="width: 40px; height: 40px;"></div>
+                    </div>
+                </div>
+
+                <div class="items-grid" id="items-grid"></div>
+                
+                <div class="text-center mt-3">
+                    <button class="btn btn-primary" onclick="showPostItem()">
+                        📝 Post an Item
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- User Profile -->
+        <section class="profile-container hidden" id="user-profile">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profile-avatar">MB</div>
+                <div class="profile-name" id="profile-name">Michael Blaise</div>
+                <div style="opacity: 0.9;" id="profile-email">michael@email.com</div>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <span class="profile-stat-number" id="user-posted">12</span>
+                        <span class="profile-stat-label">Items Posted</span>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="profile-stat-number" id="user-found">8</span>
+                        <span class="profile-stat-label">Items Found</span>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="profile-stat-number" id="user-rating">4.9</span>
+                        <span class="profile-stat-label">Rating</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-content">
+                <div class="profile-tabs">
+                    <button class="profile-tab active" onclick="showProfileTab('my-items')">My Items</button>
+                    <button class="profile-tab" onclick="showProfileTab('settings')">Settings</button>
+                </div>
+
+                <div id="profile-tab-content">
+                    <div id="my-items-tab" class="profile-tab-content">
+                        <div class="items-grid" id="user-items-grid"></div>
+                    </div>
+                    
+                    <div id="settings-tab" class="profile-tab-content hidden">
+                        <form onsubmit="updateProfile(event)">
+                            <div class="form-group">
+                                <label for="profile-edit-name">Full Name</label>
+                                <input type="text" id="profile-edit-name" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-edit-phone">Phone Number</label>
+                                <input type="tel" id="profile-edit-phone" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-edit-location">Location</label>
+                                <input type="text" id="profile-edit-location" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-notifications">Email Notifications</label>
+                                <select id="profile-notifications" class="form-control">
+                                    <option value="all">All Notifications</option>
+                                    <option value="important">Important Only</option>
+                                    <option value="none">None</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contact-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Contact Item Owner</h3>
+                <button class="modal-close" onclick="closeModal('contact-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="contact-info"></div>
+                <div class="mt-2">
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                        <strong>Safety Tips:</strong><br>
+                        • Meet in public places<br>
+                        • Bring a friend if possible<br>
+                        • Verify item details before meeting<br>
+                        • Trust your instincts
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                <div>
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <div class="logo-icon">L</div>
+                        Lostbutfound
+                    </div>
+                    <p style="color: #9ca3af; line-height: 1.6;">
+                        Nigeria's most trusted platform for reuniting people with their lost belongings.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem;">Quick Links</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="#" style="color: #9ca3af; text-decoration: none;" onclick="showHome()">Home</a>
+                        <a href="#" style="color: #9ca3af; text-decoration: none;" onclick="showLostBank()">Lost Bank</a>
+                        <a href="#" style="color: #9ca3af; text-decoration: none;">Safety Tips</a>
+                        <a href="#" style="color: #9ca3af; text-decoration: none;">Contact Us</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem;">Contact</h4>
+                    <div style="color: #9ca3af;">
+                        <p>📧 hello@lostbutfound.ng</p>
+                        <p>📞 +234-900-LOST-123</p>
+                        <p>📍 Lagos, Nigeria</p>
+                    </div>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #374151; padding-top: 1rem; text-align: center; color: #9ca3af;">
+                <p>&copy; 2024 Lostbutfound. Built with ❤️ by Michael Blaise for Nigerians.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced App State - Memory storage for data
+        let appData = {
+            currentUser: null,
+            uploadedImages: [],
+            selectedCategory: '',
+            lostItems: [
+                {
+                    id: 1,
+                    name: "iPhone 14 Pro Max",
+                    category: "electronics",
+                    status: "found",
+                    location: "Victoria Island, Lagos",
+                    date: "2024-09-05",
+                    description: "Black iPhone 14 Pro Max found near Tiamiyu Savage Street. Has a cracked screen protector and blue case.",
+                    contact: "08123456789",
+                    poster: "John Adebayo",
+                    images: [],
+                    reward: 50000,
+                    verified: true
+                },
+                {
+                    id: 2,
+                    name: "Brown Leather Wallet",
+                    category: "wallet",
+                    status: "lost",
+                    location: "Ikeja City Mall, Lagos",
+                    date: "2024-09-04",
+                    description: "Brown leather wallet with multiple cards inside. Has a small tear on the corner and contains driver's license.",
+                    contact: "jane.smith@email.com",
+                    poster: "Jane Smith",
+                    images: [],
+                    reward: 20000,
+                    verified: false
+                },
+                {
+                    id: 3,
+                    name: "Gold Chain Necklace",
+                    category: "jewelry",
+                    status: "lost",
+                    location: "National Theatre, Lagos",
+                    date: "2024-09-03",
+                    description: "18k gold chain necklace with small pendant. Sentimental value, lost during evening event.",
+                    contact: "08087654321",
+                    poster: "Amina Mohammed",
+                    images: [],
+                    reward: 100000,
+                    verified: true
+                }
+            ]
+        };
+
+        // Enhanced categories with icons
+        const categories = {
+            electronics: { icon: '📱', name: 'Electronics' },
+            wallet: { icon: '💳', name: 'Wallet/Cards' },
+            keys: { icon: '🔑', name: 'Keys' },
+            jewelry: { icon: '💍', name: 'Jewelry' },
+            bags: { icon: '🎒', name: 'Bags' },
+            documents: { icon: '📄', name: 'Documents' },
+            clothing: { icon: '👔', name: 'Clothing' },
+            other: { icon: '📦', name: 'Other' }
+        };
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            checkAuthState();
+            renderItems();
+            setupImageUpload();
+            setupCategorySelection();
+            setupDateConstraints();
+            updateStats();
+            
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', handleKeyboardShortcuts);
+        }
+
+        function handleKeyboardShortcuts(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case '/':
+                        e.preventDefault();
+                        const searchInput = document.getElementById('search-input');
+                        if (searchInput) searchInput.focus();
+                        break;
+                    case 'n':
+                        e.preventDefault();
+                        showPostItem();
+                        break;
+                }
+            }
+        }
+
+        // Navigation functions
+        function showHome() {
+            hideAllSections();
+            document.getElementById('hero-section').classList.remove('hidden');
+        }
+
+        function showSignup() {
+            hideAllSections();
+            document.getElementById('signup-form').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            hideAllSections();
+            document.getElementById('login-form').classList.remove('hidden');
+        }
+
+        function showPostItem() {
+            if (!appData.currentUser) {
+                showAlert('post-alert', 'Please sign in to post an item.', 'warning');
+                showLogin();
+                return;
+            }
+            hideAllSections();
+            document.getElementById('post-item-form').classList.remove('hidden');
+        }
+
+        function showLostBank() {
+            hideAllSections();
+            document.getElementById('lost-bank').classList.remove('hidden');
+            renderItems();
+        }
+
+        function showProfile() {
+            if (!appData.currentUser) {
+                showLogin();
+                return;
+            }
+            hideAllSections();
+            document.getElementById('user-profile').classList.remove('hidden');
+            updateProfileData();
+        }
+
+        function hideAllSections() {
+            const sections = ['hero-section', 'signup-form', 'login-form', 'post-item-form', 'lost-bank', 'user-profile'];
+            sections.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) element.classList.add('hidden');
+            });
+        }
+
+        // Enhanced Authentication
+        function handleSignup(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('signup-name').value.trim(),
+                email: document.getElementById('signup-email').value.trim(),
+                phone: document.getElementById('signup-phone').value.trim(),
+                password: document.getElementById('signup-password').value,
+                location: document.getElementById('signup-location').value.trim()
+            };
+
+            const errors = validateSignupForm(formData);
+            if (Object.keys(errors).length > 0) {
+                displayFormErrors(errors);
+                return;
+            }
+
+            setButtonLoading('signup-btn', true);
+            
+            setTimeout(() => {
+                const user = {
+                    id: Date.now(),
+                    name: formData.name,
+                    email: formData.email,
+                    phone: formData.phone,
+                    location: formData.location,
+                    joinDate: new Date().toISOString(),
+                    itemsPosted: 0,
+                    itemsFound: 0,
+                    rating: 5.0,
+                    verified: false
+                };
+
+                appData.currentUser = user;
+                updateAuthUI();
+                
+                showAlert('signup-alert', 'Account created successfully! Welcome to Lostbutfound.', 'success');
+                setButtonLoading('signup-btn', false);
+                
+                setTimeout(() => {
+                    showHome();
+                }, 2000);
+            }, 1500);
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            const errors = {};
+            if (!email) errors.email = 'Email is required';
+            if (!password) errors.password = 'Password is required';
+            if (!isValidEmail(email)) errors.email = 'Please enter a valid email';
+
+            if (Object.keys(errors).length > 0) {
+                displayLoginErrors(errors);
+                return;
+            }
+
+            setButtonLoading('login-btn', true);
+
+            setTimeout(() => {
+                const user = {
+                    id: 1,
+                    name: "Demo User",
+                    email: email,
+                    phone: "+234-800-DEMO",
+                    location: "Lagos, Nigeria",
+                    joinDate: "2024-01-01T00:00:00.000Z",
+                    itemsPosted: 12,
+                    itemsFound: 8,
+                    rating: 4.9,
+                    verified: true
+                };
+
+                appData.currentUser = user;
+                updateAuthUI();
+                
+                showAlert('login-alert', 'Welcome back!', 'success');
+                setButtonLoading('login-btn', false);
+                
+                setTimeout(() => {
+                    showHome();
+                }, 1500);
+            }, 1000);
+        }
+
+        function logout() {
+            appData.currentUser = null;
+            updateAuthUI();
+            showHome();
+            showAlert('hero-alert', 'You have been signed out.', 'success');
+        }
+
+        function updateAuthUI() {
+            const authButtons = document.getElementById('auth-buttons');
+            const userMenu = document.getElementById('user-menu');
+            
+            if (appData.currentUser) {
+                authButtons.classList.add('hidden');
+                userMenu.classList.remove('hidden');
+            } else {
+                authButtons.classList.remove('hidden');
+                userMenu.classList.add('hidden');
+            }
+        }
+
+        function checkAuthState() {
+            updateAuthUI();
+        }
+
+        // Post Item Handler
+        function handlePostItem(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('item-name').value.trim(),
+                category: document.getElementById('selected-category').value,
+                status: document.getElementById('item-status').value,
+                location: document.getElementById('item-location').value.trim(),
+                date: document.getElementById('item-date').value,
+                description: document.getElementById('item-description').value.trim(),
+                contact: document.getElementById('finder-contact').value.trim(),
+                reward: document.getElementById('reward-amount').value || 0
+            };
+
+            const errors = validatePostForm(formData);
+            if (Object.keys(errors).length > 0) {
+                displayPostFormErrors(errors);
+                return;
+            }
+
+            setButtonLoading('post-btn', true);
+
+            setTimeout(() => {
+                const newItem = {
+                    id: Date.now(),
+                    ...formData,
+                    reward: parseInt(formData.reward),
+                    poster: appData.currentUser.name,
+                    posterId: appData.currentUser.id,
+                    images: appData.uploadedImages.slice(),
+                    verified: false,
+                    views: 0,
+                    datePosted: new Date().toISOString()
+                };
+
+                appData.lostItems.unshift(newItem);
+                appData.currentUser.itemsPosted++;
+                
+                showAlert('post-alert', 'Item posted successfully! It will be reviewed shortly.', 'success');
+                
+                // Reset form
+                event.target.reset();
+                resetImageUpload();
+                resetCategorySelection();
+                setButtonLoading('post-btn', false);
+                
+                setTimeout(() => {
+                    showLostBank();
+                }, 2000);
+            }, 2000);
+        }
+
+        // Image Upload System
+        function setupImageUpload() {
+            const uploadArea = document.querySelector('.image-upload-area');
+            const fileInput = document.getElementById('image-files');
+
+            if (!uploadArea || !fileInput) return;
+
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+
+            uploadArea.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = Array.from(e.dataTransfer.files);
+                processImageFiles(files);
+            });
+        }
+
+        function handleImageUpload(input) {
+            const files = Array.from(input.files);
+            processImageFiles(files);
+        }
+
+        function processImageFiles(files) {
+            const maxFiles = 5;
+            const maxSize = 5 * 1024 * 1024; // 5MB
+            const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+            files.forEach(file => {
+                if (appData.uploadedImages.length >= maxFiles) {
+                    showAlert('post-alert', `Maximum ${maxFiles} images allowed.`, 'warning');
+                    return;
+                }
+
+                if (!validTypes.includes(file.type)) {
+                    showAlert('post-alert', `${file.name} is not a valid image type.`, 'error');
+                    return;
+                }
+
+                if (file.size > maxSize) {
+                    showAlert('post-alert', `${file.name} is too large. Maximum size is 5MB.`, 'error');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const imageData = {
+                        id: Date.now() + Math.random(),
+                        name: file.name,
+                        url: e.target.result,
+                        size: file.size
+                    };
+                    
+                    appData.uploadedImages.push(imageData);
+                    renderImagePreviews();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderImagePreviews() {
+            const container = document.getElementById('image-previews');
+            if (!container) return;
+            
+            container.innerHTML = '';
+
+            appData.uploadedImages.forEach(image => {
+                const preview = document.createElement('div');
+                preview.className = 'image-preview';
+                preview.innerHTML = `
+                    <img src="${image.url}" alt="${image.name}" loading="lazy">
+                    <button class="image-remove" onclick="removeImage('${image.id}')" type="button" aria-label="Remove image">×</button>
+                `;
+                container.appendChild(preview);
+            });
+        }
+
+        function removeImage(imageId) {
+            appData.uploadedImages = appData.uploadedImages.filter(img => img.id != imageId);
+            renderImagePreviews();
+        }
+
+        function resetImageUpload() {
+            appData.uploadedImages = [];
+            const fileInput = document.getElementById('image-files');
+            if (fileInput) fileInput.value = '';
+            renderImagePreviews();
+        }
+
+        // Category Selection
+        function setupCategorySelection() {
+            const categoryItems = document.querySelectorAll('.category-item');
+            categoryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    // Remove active class from all items
+                    categoryItems.forEach(cat => cat.classList.remove('selected'));
+                    
+                    // Add active class to clicked item
+                    item.classList.add('selected');
+                    
+                    // Set the hidden input value
+                    const category = item.getAttribute('data-category');
+                    const hiddenInput = document.getElementById('selected-category');
+                    if (hiddenInput) hiddenInput.value = category;
+                    
+                    appData.selectedCategory = category;
+                });
+            });
+        }
+
+        function resetCategorySelection() {
+            const categoryItems = document.querySelectorAll('.category-item');
+            categoryItems.forEach(item => item.classList.remove('selected'));
+            
+            const hiddenInput = document.getElementById('selected-category');
+            if (hiddenInput) hiddenInput.value = '';
+            
+            appData.selectedCategory = '';
+        }
+
+        // Date constraints
+        function setupDateConstraints() {
+            const dateInput = document.getElementById('item-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.max = today;
+            }
+        }
+
+        // Items rendering
+        function renderItems() {
+            const container = document.getElementById('items-grid');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            const filteredItems = getFilteredItems();
+
+            if (filteredItems.length === 0) {
+                container.innerHTML = '<div class="text-center" style="grid-column: 1 / -1; padding: 2rem;"><p style="color: var(--text-secondary);">No items found matching your criteria.</p></div>';
+                return;
+            }
+
+            filteredItems.forEach(item => {
+                const itemCard = createItemCard(item);
+                container.appendChild(itemCard);
+            });
+        }
+
+        function createItemCard(item) {
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            
+            const categoryInfo = categories[item.category] || { icon: '📦', name: 'Other' };
+            const statusClass = item.status === 'lost' ? 'lost' : 'found';
+            
+            card.innerHTML = `
+                <div class="item-image">
+                    ${item.images && item.images.length > 0 
+                        ? `<img src="${item.images[0].url}" alt="${item.name}" loading="lazy">`
+                        : `<div class="item-image-placeholder">${categoryInfo.icon}</div>`
+                    }
+                    <div class="item-status ${statusClass}">${item.status === 'lost' ? 'Lost' : 'Found'}</div>
+                </div>
+                <div class="item-content">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-category">${categoryInfo.name}</div>
+                        </div>
+                    </div>
+                    <div class="item-location">📍 ${item.location}</div>
+                    <div class="item-date">📅 ${formatDate(item.date)}</div>
+                    <div class="item-description">${item.description.length > 120 ? item.description.substring(0, 120) + '...' : item.description}</div>
+                    <div class="item-footer">
+                        <div style="font-size: 0.875rem; color: var(--text-secondary);">
+                            Posted by ${item.poster}
+                            ${item.verified ? ' ✓' : ''}
+                        </div>
+                        <button class="contact-btn" onclick="showContact(${item.id})">
+                            Contact
+                        </button>
+                    </div>
+                    ${item.reward > 0 ? `<div style="margin-top: 1rem; padding: 0.5rem; background: rgba(34, 197, 94, 0.1); border-radius: 6px; text-align: center; font-weight: 600; color: var(--primary-color);">₦${item.reward.toLocaleString()} Reward</div>` : ''}
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffTime = Math.abs(now - date);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 1) return 'Yesterday';
+            if (diffDays < 7) return `${diffDays} days ago`;
+            if (diffDays < 30) return `${Math.ceil(diffDays / 7)} weeks ago`;
+            
+            return date.toLocaleDateString();
+        }
+
+        // Search and filtering
+        function performSearch() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            if (!query) return;
+            
+            showLostBank();
+            
+            // Filter items based on search query
+            const container = document.getElementById('items-grid');
+            if (!container) return;
+            
+            const filteredItems = appData.lostItems.filter(item => 
+                item.name.toLowerCase().includes(query) ||
+                item.description.toLowerCase().includes(query) ||
+                item.location.toLowerCase().includes(query) ||
+                item.category.toLowerCase().includes(query)
+            );
+            
+            container.innerHTML = '';
+            
+            if (filteredItems.length === 0) {
+                container.innerHTML = `<div class="text-center" style="grid-column: 1 / -1; padding: 2rem;"><p style="color: var(--text-secondary);">No items found for "${query}"</p></div>`;
+                return;
+            }
+            
+            filteredItems.forEach(item => {
+                const itemCard = createItemCard(item);
+                container.appendChild(itemCard);
+            });
+        }
+
+        function getFilteredItems() {
+            let filtered = [...appData.lostItems];
+            
+            const categoryFilter = document.getElementById('filter-category')?.value;
+            const statusFilter = document.getElementById('filter-status')?.value;
+            const locationFilter = document.getElementById('filter-location')?.value.toLowerCase().trim();
+            const dateFilter = document.getElementById('filter-date')?.value;
+            
+            if (categoryFilter) {
+                filtered = filtered.filter(item => item.category === categoryFilter);
+            }
+            
+            if (statusFilter) {
+                filtered = filtered.filter(item => item.status === statusFilter);
+            }
+            
+            if (locationFilter) {
+                filtered = filtered.filter(item => 
+                    item.location.toLowerCase().includes(locationFilter)
+                );
+            }
+            
+            if (dateFilter) {
+                const now = new Date();
+                filtered = filtered.filter(item => {
+                    const itemDate = new Date(item.date);
+                    const diffTime = now - itemDate;
+                    const diffDays = diffTime / (1000 * 60 * 60 * 24);
+                    
+                    switch(dateFilter) {
+                        case 'today': return diffDays <= 1;
+                        case 'week': return diffDays <= 7;
+                        case 'month': return diffDays <= 30;
+                        default: return true;
+                    }
+                });
+            }
+            
+            return filtered;
+        }
+
+        function applyFilters() {
+            renderItems();
+        }
+
+        // Contact functionality
+        function showContact(itemId) {
+            const item = appData.lostItems.find(i => i.id === itemId);
+            if (!item) return;
+            
+            const contactInfo = document.getElementById('contact-info');
+            contactInfo.innerHTML = `
+                <div style="margin-bottom: 1rem;">
+                    <h4>${item.name}</h4>
+                    <p style="color: var(--text-secondary);">${item.status === 'lost' ? 'Lost' : 'Found'} at ${item.location}</p>
+                </div>
+                <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <p><strong>Contact:</strong> ${item.contact}</p>
+                    <p><strong>Posted by:</strong> ${item.poster}</p>
+                    ${item.reward > 0 ? `<p><strong>Reward:</strong> ₦${item.reward.toLocaleString()}</p>` : ''}
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                    Please be respectful when contacting the item owner. Always verify item details before meeting.
+                </p>
+            `;
+            
+            const modal = document.getElementById('contact-modal');
+            modal.classList.add('active');
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal('contact-modal');
+                }
+            });
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        // Profile functionality
+        function updateProfileData() {
+            if (!appData.currentUser) return;
+            
+            const user = appData.currentUser;
+            document.getElementById('profile-name').textContent = user.name;
+            document.getElementById('profile-email').textContent = user.email;
+            document.getElementById('profile-avatar').textContent = user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('user-posted').textContent = user.itemsPosted;
+            document.getElementById('user-found').textContent = user.itemsFound;
+            document.getElementById('user-rating').textContent = user.rating;
+            
+            // Fill edit form
+            document.getElementById('profile-edit-name').value = user.name;
+            document.getElementById('profile-edit-phone').value = user.phone;
+            document.getElementById('profile-edit-location').value = user.location;
+            
+            renderUserItems();
+        }
+
+        function renderUserItems() {
+            const container = document.getElementById('user-items-grid');
+            if (!container || !appData.currentUser) return;
+            
+            const userItems = appData.lostItems.filter(item => item.posterId === appData.currentUser.id);
+            
+            container.innerHTML = '';
+            
+            if (userItems.length === 0) {
+                container.innerHTML = '<div class="text-center" style="grid-column: 1 / -1; padding: 2rem;"><p style="color: var(--text-secondary);">You haven\'t posted any items yet.</p><button class="btn btn-primary mt-2" onclick="showPostItem()">Post Your First Item</button></div>';
+                return;
+            }
+            
+            userItems.forEach(item => {
+                const itemCard = createItemCard(item);
+                container.appendChild(itemCard);
+            });
+        }
+
+        function showProfileTab(tabName) {
+            // Remove active class from all tabs
+            document.querySelectorAll('.profile-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Hide all tab contents
+            document.querySelectorAll('.profile-tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Show selected tab
+            document.querySelector(`[onclick="showProfileTab('${tabName}')"]`).classList.add('active');
+            document.getElementById(`${tabName}-tab`).classList.remove('hidden');
+        }
+
+        function updateProfile(event) {
+            event.preventDefault();
+            
+            if (!appData.currentUser) return;
+            
+            const formData = new FormData(event.target);
+            const updatedData = {
+                name: document.getElementById('profile-edit-name').value.trim(),
+                phone: document.getElementById('profile-edit-phone').value.trim(),
+                location: document.getElementById('profile-edit-location').value.trim(),
+                notifications: document.getElementById('profile-notifications').value
+            };
+            
+            // Update user data
+            appData.currentUser.name = updatedData.name;
+            appData.currentUser.phone = updatedData.phone;
+            appData.currentUser.location = updatedData.location;
+            appData.currentUser.notifications = updatedData.notifications;
+            
+            updateProfileData();
+            showAlert('settings-alert', 'Profile updated successfully!', 'success');
+        }
+
+        // Statistics
+        function updateStats() {
+            document.getElementById('total-items').textContent = appData.lostItems.length.toLocaleString();
+            document.getElementById('items-found').textContent = Math.floor(appData.lostItems.length * 0.72).toLocaleString();
+            document.getElementById('active-users').textContent = Math.floor(appData.lostItems.length * 2.5).toLocaleString();
+        }
+
+        // Validation functions
+        function validateSignupForm(formData) {
+            const errors = {};
+            
+            if (!formData.name || formData.name.length < 2) {
+                errors.name = 'Name must be at least 2 characters';
+            }
+            
+            if (!formData.email || !isValidEmail(formData.email)) {
+                errors.email = 'Please enter a valid email address';
+            }
+            
+            if (!formData.phone || formData.phone.length < 10) {
+                errors.phone = 'Please enter a valid phone number';
+            }
+            
+            if (!formData.password || formData.password.length < 6) {
+                errors.password = 'Password must be at least 6 characters';
+            }
+            
+            if (!formData.location || formData.location.length < 3) {
+                errors.location = 'Please enter your location';
+            }
+            
+            return errors;
+        }
+
+        function validatePostForm(formData) {
+            const errors = {};
+            
+            if (!formData.category) errors.category = 'Please select a category';
+            if (!formData.name || formData.name.length < 3) errors.name = 'Item name must be at least 3 characters';
+            if (!formData.status) errors.status = 'Please select if item was lost or found';
+            if (!formData.location || formData.location.length < 3) errors.location = 'Please enter the location';
+            if (!formData.date) errors.date = 'Please enter the date';
+            if (!formData.description || formData.description.length < 10) errors.description = 'Description must be at least 10 characters';
+            if (!formData.contact || formData.contact.length < 5) errors.contact = 'Please enter valid contact information';
+            
+            return errors;
+        }
+
+        function displayFormErrors(errors) {
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+            document.querySelectorAll('.form-control').forEach(el => el.classList.remove('error'));
+            
+            Object.keys(errors).forEach(field => {
+                const errorEl = document.getElementById(`${field}-error`);
+                const inputEl = document.getElementById(`signup-${field}`);
+                
+                if (errorEl) errorEl.textContent = errors[field];
+                if (inputEl) inputEl.classList.add('error');
+            });
+        }
+
+        function displayLoginErrors(errors) {
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+            document.querySelectorAll('.form-control').forEach(el => el.classList.remove('error'));
+            
+            Object.keys(errors).forEach(field => {
+                const errorEl = document.getElementById(`login-${field}-error`);
+                const inputEl = document.getElementById(`login-${field}`);
+                
+                if (errorEl) errorEl.textContent = errors[field];
+                if (inputEl) inputEl.classList.add('error');
+            });
+        }
+
+        function displayPostFormErrors(errors) {
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+            document.querySelectorAll('.form-control').forEach(el => el.classList.remove('error'));
+            
+            Object.keys(errors).forEach(field => {
+                let errorEl, inputEl;
+                
+                if (field === 'category') {
+                    errorEl = document.getElementById('category-error');
+                } else if (field === 'name') {
+                    errorEl = document.getElementById('item-name-error');
+                    inputEl = document.getElementById('item-name');
+                } else {
+                    errorEl = document.getElementById(`${field}-error`);
+                    inputEl = document.getElementById(`item-${field}`);
+                }
+                
+                if (errorEl) errorEl.textContent = errors[field];
+                if (inputEl) inputEl.classList.add('error');
+            });
+        }
+
+        // Utility functions
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function setButtonLoading(buttonId, loading) {
+            const button = document.getElementById(buttonId);
+            if (!button) return;
+            
+            if (loading) {
+                button.classList.add('btn-loading');
+                button.disabled = true;
+            } else {
+                button.classList.remove('btn-loading');
+                button.disabled = false;
+            }
+        }
+
+        function showAlert(containerId, message, type = 'success') {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Initialize search on Enter key
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performSearch();
+                    }
+                });
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const activeModal = document.querySelector('.modal.active');
+                if (activeModal) {
+                    activeModal.classList.remove('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
